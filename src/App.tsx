@@ -13,6 +13,7 @@ const projects = [
       "Uma plataforma de jogos retrô para navegador, com partidas solo e multiplayer em tempo real. Inclui autenticação, salas online, ranking e perfil de jogador.",
     stack: ["React 19", "TypeScript", "Node.js", "Express", "Socket.IO", "PostgreSQL"],
     href: "https://github.com/ricardocamargo0/Retro-Arcade",
+    demoHref: "https://retro-arcade-1.onrender.com/",
     featured: true,
   },
   {
@@ -23,6 +24,7 @@ const projects = [
       "Aplicação demonstrativa para organização financeira, com dashboard, transações, orçamentos e metas. Desenvolvida com atenção à segurança e integridade dos dados.",
     stack: ["React 19", "Vite", "Node.js", "Express", "SQLite", "Zod"],
     href: "https://github.com/ricardocamargo0/Projeto-E-Wallet",
+    demoHref: "https://projeto-e-wallet.vercel.app/",
     featured: false,
   },
 ];
@@ -192,6 +194,11 @@ function App() {
                   <h3>{project.name}</h3>
                   <p className="project-description">{project.description}</p>
                   <div className="project-stack">{project.stack.map((item) => <span key={item}>{item}</span>)}</div>
+                  <a className="project-demo-link" href={project.demoHref} target="_blank" rel="noreferrer" aria-label={"Testar a aplicação " + project.name + " em uma nova aba"}>
+                    <span className="demo-link-icon"><ArrowUpRight size={17} /></span>
+                    <span><strong>Testar aplicação</strong><small>Abrir versão online</small></span>
+                    <ArrowUpRight className="demo-external" size={16} />
+                  </a>
                 </div>
                 <a className="project-link" href={project.href} target="_blank" rel="noreferrer" aria-label={`Ver código do projeto ${project.name} no GitHub`}>
                   <Github size={20} /><span>Ver repositório</span><ArrowUpRight size={17} />

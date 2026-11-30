@@ -26,6 +26,8 @@ const projects = [
     ],
     href: "https://github.com/ricardocamargo0/Retro-Arcade",
     demoHref: "https://retro-arcade-1.onrender.com/",
+    previewImage: "/images/retro-arcade-preview.png",
+    previewAlt: "Página de seleção de jogos do Retro Arcade",
     featured: true,
   },
   {
@@ -49,6 +51,8 @@ const projects = [
     ],
     href: "https://github.com/ricardocamargo0/Projeto-E-Wallet",
     demoHref: "https://projeto-e-wallet.vercel.app/",
+    previewImage: "/images/e-wallet-dashboard-preview.png",
+    previewAlt: "Dashboard financeiro do E-Wallet",
     featured: false,
   },
 ];
@@ -77,6 +81,7 @@ const navItems = [
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [expandedProject, setExpandedProject] = useState<string | null>(null);
 
   return (
     <>
@@ -211,14 +216,18 @@ function App() {
           </div>
           <div className="project-list">
             {projects.map((project) => (
-              <article className={project.featured ? "project-card project-featured" : "project-card"} key={project.number}>
+              <article className={(project.featured ? "project-card project-featured" : "project-card") + (expandedProject === project.number ? " is-expanded" : "")} key={project.number}>
                 <div className="project-number">{project.number}<span> / 02</span></div>
                 <div className="project-main">
                   <p className="project-category">{project.category}</p>
                   <h3>{project.name}</h3>
                   <p className="project-description">{project.description}</p>
                   <div className="project-stack">{project.stack.map((item) => <span key={item}>{item}</span>)}</div>
-                  <div className="project-details">
+                  <button className="project-expand-toggle" type="button" aria-expanded={expandedProject === project.number} onClick={() => setExpandedProject(expandedProject === project.number ? null : project.number)}>
+                    {expandedProject === project.number ? "Recolher informações" : "Ver detalhes do projeto"}
+                    <ArrowDown size={15} />
+                  </button>
+                  {expandedProject === project.number && <div className="project-details">
                     <div className="project-detail-group">
                       <h4><Code2 size={15} /> Tecnologias e aplicações</h4>
                       <div className="project-detail-list">
@@ -236,16 +245,19 @@ function App() {
                         {project.securityDetails.map((item) => <li key={item}>{item}</li>)}
                       </ul>
                     </div>
-                  </div>
-                  <a className="project-demo-link" href={project.demoHref} target="_blank" rel="noreferrer" aria-label={"Testar a aplicação " + project.name + " em uma nova aba"}>
-                    <span className="demo-link-icon"><ArrowUpRight size={17} /></span>
-                    <span><strong>Testar aplicação</strong><small>Abrir versão online</small></span>
-                    <ArrowUpRight className="demo-external" size={16} />
-                  </a>
+                  </div>}
                 </div>
-                <a className="project-link" href={project.href} target="_blank" rel="noreferrer" aria-label={`Ver código do projeto ${project.name} no GitHub`}>
-                  <Github size={20} /><span>Ver repositório</span><ArrowUpRight size={17} />
-                </a>
+                <div className="project-preview">
+                  <div className="project-preview-top"><span><i /> CAPTURA DO PROJETO</span><span>WEB APP</span></div>
+                  <a className="project-preview-image-link" href={project.demoHref} target="_blank" rel="noreferrer" aria-label={`Abrir a aplicação ${project.name}`}>
+                    <img className="project-preview-image" src={project.previewImage} alt={project.previewAlt} loading="lazy" />
+                  </a>
+                  <div className="project-preview-footer">
+                    <a className="project-link" href={project.href} target="_blank" rel="noreferrer" aria-label={`Ver código do projeto ${project.name} no GitHub`}>
+                      <Github size={16} /><span>Ver repositório</span><ArrowUpRight size={15} />
+                    </a>
+                  </div>
+                </div>
                 <div className="project-watermark">{project.name === "Retro Arcade" ? "PLAY" : "WALLET"}</div>
               </article>
             ))}

@@ -214,7 +214,8 @@ function App() {
           <div className="section-wrap journey-grid">
             <div className="section-heading"><span className="section-kicker">04 / TRAJETÓRIA</span><h2>Aprender.<br /><span>Praticar. Evoluir.</span></h2></div>
             <div className="journey-content">
-              <div className="journey-item"><span className="journey-dot" /><div><span className="journey-label">FORMAÇÃO</span><h3>Kenzie Academy Brasil</h3><p>Formação em desenvolvimento de software, com foco na construção de aplicações e fundamentos de desenvolvimento web.</p></div></div>
+              <div className="journey-item"><span className="journey-dot" /><div><span className="journey-label">FORMAÇÃO · JAN/2026 — NOV/2028</span><h3>Análise e Desenvolvimento de Sistemas (ADS)</h3><p>Estácio · Curso superior de tecnologia em andamento, com foco em análise, desenvolvimento e evolução de sistemas.</p></div></div>
+              <div className="journey-item"><span className="journey-dot" /><div><span className="journey-label">FORMAÇÃO COMPLEMENTAR</span><h3>Kenzie Academy Brasil</h3><p>Formação em desenvolvimento de software, com foco na construção de aplicações e fundamentos de desenvolvimento web.</p></div></div>
               <div className="journey-item"><span className="journey-dot" /><div><span className="journey-label">PRÁTICA CONTÍNUA</span><h3>Projetos independentes</h3><p>Aplicação dos conhecimentos em produtos próprios, explorando arquitetura, interfaces, APIs, persistência de dados e experiência do usuário.</p></div></div>
             </div>
           </div>

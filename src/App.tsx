@@ -12,6 +12,18 @@ const projects = [
     description:
       "Uma plataforma de jogos retrô para navegador, com partidas solo e multiplayer em tempo real. Inclui autenticação, salas online, ranking e perfil de jogador.",
     stack: ["React 19", "TypeScript", "Node.js", "Express", "Socket.IO", "PostgreSQL"],
+    technologyDetails: [
+      { name: "React 19 + TypeScript", detail: "Interface componentizada e tipagem estática para organizar a experiência e reduzir erros durante o desenvolvimento." },
+      { name: "Node.js + Express", detail: "Camada de servidor e APIs para regras de negócio, autenticação e comunicação com os dados." },
+      { name: "Socket.IO", detail: "Comunicação em tempo real para partidas multiplayer e interação entre jogadores." },
+      { name: "PostgreSQL + Prisma", detail: "Persistência relacional e acesso aos dados por meio de um ORM tipado." },
+      { name: "Zod", detail: "Validação de dados recebidos pela aplicação e pelas rotas." },
+    ],
+    securityDetails: [
+      "Autenticação de jogadores e gerenciamento de acesso às funcionalidades da plataforma.",
+      "Validação de entradas no backend para evitar que dados inválidos avancem para as regras de negócio.",
+      "Operações de persistência e atualização do ranking passam pela API, evitando confiar apenas nos dados exibidos no navegador.",
+    ],
     href: "https://github.com/ricardocamargo0/Retro-Arcade",
     demoHref: "https://retro-arcade-1.onrender.com/",
     featured: true,
@@ -23,6 +35,18 @@ const projects = [
     description:
       "Aplicação demonstrativa para organização financeira, com dashboard, transações, orçamentos e metas. Desenvolvida com atenção à segurança e integridade dos dados.",
     stack: ["React 19", "Vite", "Node.js", "Express", "SQLite", "Zod"],
+    technologyDetails: [
+      { name: "React 19 + Vite", detail: "Interface reativa e ambiente moderno de desenvolvimento e build para a aplicação web." },
+      { name: "Node.js + Express", detail: "Backend responsável pelas APIs, regras de negócio e comunicação com o banco de dados." },
+      { name: "SQLite", detail: "Banco de dados relacional leve para armazenar usuários e informações financeiras da demonstração." },
+      { name: "Zod", detail: "Validação e definição de esquemas para os dados recebidos pela aplicação." },
+    ],
+    securityDetails: [
+      "Senhas protegidas com hash usando bcrypt, sem armazenamento em texto puro.",
+      "Autenticação baseada em cookies HTTP-only e sessões revogáveis.",
+      "Proteção contra CSRF nas operações protegidas.",
+      "Validação de entradas com Zod para reforçar a integridade dos dados.",
+    ],
     href: "https://github.com/ricardocamargo0/Projeto-E-Wallet",
     demoHref: "https://projeto-e-wallet.vercel.app/",
     featured: false,
@@ -194,6 +218,25 @@ function App() {
                   <h3>{project.name}</h3>
                   <p className="project-description">{project.description}</p>
                   <div className="project-stack">{project.stack.map((item) => <span key={item}>{item}</span>)}</div>
+                  <div className="project-details">
+                    <div className="project-detail-group">
+                      <h4><Code2 size={15} /> Tecnologias e aplicações</h4>
+                      <div className="project-detail-list">
+                        {project.technologyDetails.map((item) => (
+                          <div className="project-detail-item" key={item.name}>
+                            <strong>{item.name}</strong>
+                            <p>{item.detail}</p>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                    <div className="project-detail-group security-group">
+                      <h4><ShieldCheck size={15} /> Segurança e boas práticas</h4>
+                      <ul>
+                        {project.securityDetails.map((item) => <li key={item}>{item}</li>)}
+                      </ul>
+                    </div>
+                  </div>
                   <a className="project-demo-link" href={project.demoHref} target="_blank" rel="noreferrer" aria-label={"Testar a aplicação " + project.name + " em uma nova aba"}>
                     <span className="demo-link-icon"><ArrowUpRight size={17} /></span>
                     <span><strong>Testar aplicação</strong><small>Abrir versão online</small></span>

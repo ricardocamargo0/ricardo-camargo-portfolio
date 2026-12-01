@@ -1,90 +1,20 @@
 import { useState } from "react";
+import { navItems, projects, technologies } from "./data/portfolio";
 import {
   ArrowDown, ArrowRight, ArrowUpRight, Braces, Check, Code2,
   Github, Layers3, Menu, ShieldCheck, Sparkles, X,
 } from "lucide-react";
 
-const projects = [
-  {
-    number: "01",
-    name: "Retro Arcade",
-    category: "Plataforma web · Jogos e multiplayer",
-    description:
-      "Uma plataforma de jogos retrô para navegador, com partidas solo e multiplayer em tempo real. Inclui autenticação, salas online, ranking e perfil de jogador.",
-    stack: ["React 19", "TypeScript", "Node.js", "Express", "Socket.IO", "PostgreSQL"],
-    technologyDetails: [
-      { name: "React 19 + TypeScript", detail: "Interface componentizada e tipagem estática para organizar a experiência e reduzir erros durante o desenvolvimento." },
-      { name: "Node.js + Express", detail: "Camada de servidor e APIs para regras de negócio, autenticação e comunicação com os dados." },
-      { name: "Socket.IO", detail: "Comunicação em tempo real para partidas multiplayer e interação entre jogadores." },
-      { name: "PostgreSQL + Prisma", detail: "Persistência relacional e acesso aos dados por meio de um ORM tipado." },
-      { name: "Zod", detail: "Validação de dados recebidos pela aplicação e pelas rotas." },
-    ],
-    securityDetails: [
-      "Autenticação de jogadores e gerenciamento de acesso às funcionalidades da plataforma.",
-      "Validação de entradas no backend para evitar que dados inválidos avancem para as regras de negócio.",
-      "Operações de persistência e atualização do ranking passam pela API, evitando confiar apenas nos dados exibidos no navegador.",
-    ],
-    href: "https://github.com/ricardocamargo0/Retro-Arcade",
-    demoHref: "https://retro-arcade-1.onrender.com/",
-    previewImage: "/images/retro-arcade-preview.png",
-    previewAlt: "Página de seleção de jogos do Retro Arcade",
-    featured: true,
-  },
-  {
-    number: "02",
-    name: "E-Wallet",
-    category: "Aplicação web · Finanças pessoais",
-    description:
-      "Aplicação demonstrativa para organização financeira, com dashboard, transações, orçamentos e metas. Desenvolvida com atenção à segurança e integridade dos dados.",
-    stack: ["React 19", "Vite", "Node.js", "Express", "SQLite", "Zod"],
-    technologyDetails: [
-      { name: "React 19 + Vite", detail: "Interface reativa e ambiente moderno de desenvolvimento e build para a aplicação web." },
-      { name: "Node.js + Express", detail: "Backend responsável pelas APIs, regras de negócio e comunicação com o banco de dados." },
-      { name: "SQLite", detail: "Banco de dados relacional leve para armazenar usuários e informações financeiras da demonstração." },
-      { name: "Zod", detail: "Validação e definição de esquemas para os dados recebidos pela aplicação." },
-    ],
-    securityDetails: [
-      "Senhas protegidas com hash usando bcrypt, sem armazenamento em texto puro.",
-      "Autenticação baseada em cookies HTTP-only e sessões revogáveis.",
-      "Proteção contra CSRF nas operações protegidas.",
-      "Validação de entradas com Zod para reforçar a integridade dos dados.",
-    ],
-    href: "https://github.com/ricardocamargo0/Projeto-E-Wallet",
-    demoHref: "https://projeto-e-wallet.vercel.app/",
-    previewImage: "/images/e-wallet-dashboard-preview.png",
-    previewAlt: "Dashboard financeiro do E-Wallet",
-    featured: false,
-  },
-];
-
-const technologies = [
-  { name: "React", group: "Frontend" },
-  { name: "TypeScript", group: "Frontend" },
-  { name: "JavaScript", group: "Frontend" },
-  { name: "HTML & CSS", group: "Frontend" },
-  { name: "Vite", group: "Frontend" },
-  { name: "Node.js", group: "Backend" },
-  { name: "Express", group: "Backend" },
-  { name: "REST APIs", group: "Backend" },
-  { name: "PostgreSQL", group: "Dados" },
-  { name: "SQLite", group: "Dados" },
-  { name: "Prisma ORM", group: "Dados" },
-  { name: "Git & GitHub", group: "Ferramentas" },
-];
-
-const navItems = [
-  ["Sobre", "#sobre"],
-  ["Tecnologias", "#tecnologias"],
-  ["Projetos", "#projetos"],
-  ["Contato", "#contato"],
-];
-
+// Componente principal: organiza as seções e controla os estados de interação.
 function App() {
+  // Estado do menu: abre no celular e fecha após escolher uma seção.
   const [menuOpen, setMenuOpen] = useState(false);
+  // Guarda o número do card aberto; null significa que todos estão recolhidos.
   const [expandedProject, setExpandedProject] = useState<string | null>(null);
 
   return (
     <>
+      {/* Cabeçalho: marca, menu responsivo e links de navegação. */}
       <header className="site-header">
         <a className="brand" href="#inicio" aria-label="Ricardo Camargo, início">
           <span className="brand-mark">RC<span>.</span></span>
@@ -110,6 +40,7 @@ function App() {
       </header>
 
       <main>
+        {/* Apresentação inicial: nome, área de atuação e chamadas principais. */}
         <section className="hero section-wrap" id="inicio">
           <div className="hero-copy">
             <div className="eyebrow"><span className="status-dot" /> DISPONÍVEL PARA NOVOS DESAFIOS</div>
@@ -158,6 +89,7 @@ function App() {
           <a className="scroll-cue" href="#sobre"><ArrowDown size={15} /> ROLE PARA DESCOBRIR</a>
         </section>
 
+        {/* Resumo pessoal e princípios que orientam meu desenvolvimento. */}
         <section className="about section-wrap section-block" id="sobre">
           <div className="section-heading">
             <span className="section-kicker">01 / QUEM SOU</span>
@@ -190,6 +122,7 @@ function App() {
           </div>
         </section>
 
+        {/* Lista de tecnologias gerada a partir dos dados importados. */}
         <section className="tech-section section-block" id="tecnologias">
           <div className="section-wrap">
             <div className="section-heading section-heading-row">
@@ -209,15 +142,17 @@ function App() {
           </div>
         </section>
 
+        {/* Os cards são montados percorrendo o array projects. */}
         <section className="projects section-wrap section-block" id="projetos">
           <div className="section-heading section-heading-row">
             <div><span className="section-kicker">03 / TRABALHOS SELECIONADOS</span><h2>Projetos que tiram<br /><span>ideias do papel.</span></h2></div>
             <p className="heading-aside">Cada projeto é uma oportunidade de experimentar, resolver problemas reais e aprimorar minhas habilidades.</p>
           </div>
           <div className="project-list">
+            {/* Cada item vira um card com links e detalhes técnicos. */}
             {projects.map((project) => (
               <article className={(project.featured ? "project-card project-featured" : "project-card") + (expandedProject === project.number ? " is-expanded" : "")} key={project.number}>
-                <div className="project-number">{project.number}<span> / 02</span></div>
+                <div className="project-number">{project.number}<span> / {String(projects.length).padStart(2, "0")}</span></div>
                 <div className="project-main">
                   <p className="project-category">{project.category}</p>
                   <h3>{project.name}</h3>
@@ -265,6 +200,7 @@ function App() {
           <div className="more-projects"><span>MAIS CÓDIGO, MAIS EXPERIMENTOS.</span><a href="https://github.com/ricardocamargo0?tab=repositories" target="_blank" rel="noreferrer">Ver todos os repositórios <ArrowUpRight size={16} /></a></div>
         </section>
 
+        {/* Formação e trajetória: linha do tempo com etapas importantes. */}
         <section className="journey section-block">
           <div className="section-wrap journey-grid">
             <div className="section-heading"><span className="section-kicker">04 / TRAJETÓRIA</span><h2>Aprender.<br /><span>Praticar. Evoluir.</span></h2></div>
@@ -276,6 +212,7 @@ function App() {
           </div>
         </section>
 
+        {/* Chamada final para contato e oportunidades profissionais. */}
         <section className="contact section-wrap section-block" id="contato">
           <div className="contact-panel">
             <div className="contact-decoration"><span /><span /><span /></div>
@@ -288,6 +225,7 @@ function App() {
         </section>
       </main>
 
+      {/* Rodapé com assinatura, ano automático e atalho para o início. */}
       <footer className="site-footer section-wrap">
         <a className="brand footer-brand" href="#inicio"><span className="brand-mark">RC<span>.</span></span></a>
         <p>© {new Date().getFullYear()} Ricardo Camargo. Feito com intenção e código.</p>

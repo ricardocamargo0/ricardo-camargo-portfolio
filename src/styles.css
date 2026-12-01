@@ -1,3 +1,4 @@
+/* Fontes externas usadas nos títulos, textos e trechos monoespaçados. */
 @import url("https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap");
 
 :root {
@@ -26,6 +27,7 @@ a { color: inherit; text-decoration: none; }
 button { font: inherit; }
 ::selection { color: var(--navy); background: #a8eee2; }
 
+/* CABEÇALHO: barra fixa e navegação principal. */
 .site-header {
   height: 82px; padding: 0 max(6vw, calc((100vw - 1200px) / 2));
   display: flex; align-items: center; justify-content: space-between;
@@ -44,6 +46,7 @@ button { font: inherit; }
 .menu-toggle { display: none; color: white; background: none; border: 0; }
 
 .section-wrap { width: min(1120px, 88%); margin-inline: auto; }
+/* APRESENTAÇÃO: primeira seção e destaque visual de código. */
 .hero {
   min-height: 680px; position: relative; display: grid; grid-template-columns: 1.05fr .95fr;
   align-items: center; gap: 50px; padding-top: 60px; padding-bottom: 100px;
@@ -108,6 +111,7 @@ button { font: inherit; }
 .section-heading { margin-bottom: 48px; }
 .section-heading h2 { color: var(--navy); font: 800 clamp(34px, 4vw, 48px)/1.13 var(--display); letter-spacing: -2px; margin: 17px 0 0; }
 .section-heading h2 span { color: #238f84; }
+/* SOBRE: texto de apresentação e cartões de princípios. */
 .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 95px; }
 .about-lead { max-width: 510px; }
 .about-lead p { color: #69778a; font-size: 14px; line-height: 1.9; margin: 0 0 18px; }
@@ -120,6 +124,7 @@ button { font: inherit; }
 .principle-card p { color: #788596; font-size: 12px; line-height: 1.65; margin: 0; }
 .principle-number { color: #b6c0ca; font: 10px var(--mono); padding-top: 4px; }
 
+/* TECNOLOGIAS: grade de ferramentas agrupadas por área. */
 .tech-section { background: #edf1f4; }
 .section-heading-row { display: flex; justify-content: space-between; align-items: end; gap: 50px; }
 .heading-aside { max-width: 340px; color: #778495; font-size: 13px; line-height: 1.8; margin: 0 0 6px; }
@@ -132,6 +137,7 @@ button { font: inherit; }
 .tech-note { display: flex; align-items: center; gap: 8px; color: #7b8997; font-size: 11px; margin: 22px 0 0; }
 .tech-note svg { color: #168f82; }
 
+/* PROJETOS: estrutura dos cards e suas prévias. */
 .project-list { border-top: 1px solid var(--line); }
 .project-card { min-height: 360px; position: relative; display: grid; grid-template-columns: 55px minmax(0, 1.15fr) minmax(260px, .85fr); gap: 28px; align-items: start; padding: 42px 30px; border-bottom: 1px solid var(--line); overflow: hidden; transition: background .25s; }
 .project-card:hover { background: white; }
@@ -151,6 +157,7 @@ button { font: inherit; }
 .more-projects > span { color: #9aa5b1; font: 9px var(--mono); letter-spacing: 1.2px; }
 .more-projects a { display: flex; align-items: center; gap: 8px; color: #168f82; font-size: 11px; font-weight: 700; }
 
+/* TRAJETÓRIA: linha do tempo de formação e prática. */
 .journey { background: #101b2b; color: white; }
 .journey-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 100px; }
 .journey .section-heading h2 { color: white; }
@@ -164,6 +171,7 @@ button { font: inherit; }
 .journey-item h3 { color: #f4f7fa; font: 700 19px var(--display); margin: 9px 0; }
 .journey-item p { color: #9ba9b9; font-size: 13px; line-height: 1.8; max-width: 490px; margin: 0; }
 
+/* CONTATO: chamada final e painel de contato. */
 .contact { padding-top: 100px; padding-bottom: 100px; }
 .contact-panel { position: relative; overflow: hidden; background: #dff3ef; padding: 76px 8%; border-radius: 5px; }
 .contact-panel .section-kicker { color: #168f82; }
@@ -179,6 +187,7 @@ button { font: inherit; }
 .contact-decoration span:nth-child(2) { inset: 80px; }
 .contact-decoration span:nth-child(3) { inset: 125px; background: rgba(64,198,177,.08); }
 
+/* RODAPÉ: assinatura e navegação de retorno ao início. */
 .site-footer { min-height: 95px; display: flex; justify-content: space-between; align-items: center; gap: 20px; border-top: 1px solid var(--line); }
 .footer-brand .brand-mark { color: var(--navy); font-size: 23px; }
 .site-footer p { color: #9aa5b1; font-size: 10px; text-align: center; }
@@ -238,7 +247,7 @@ button { font: inherit; }
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }
 
-/* Live application calls to action */
+/* AJUSTES COMPLEMENTARES: chamadas para abrir as demonstrações online. */
 .project-demo-link {
   display: inline-flex;
   align-items: center;
@@ -289,7 +298,7 @@ button { font: inherit; }
 }
 
 
-/* Project technology and security breakdown */
+/* DETALHES DOS PROJETOS: apresentação de tecnologias e segurança. */
 .project-details {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -352,7 +361,7 @@ button { font: inherit; }
   .project-detail-group h4 { font-size: 10px; }
 }
 
-/* Live project previews */
+/* PRÉVIAS: moldura e dimensões das capturas dos projetos. */
 .project-card {
   grid-template-columns: 48px minmax(0, 1.15fr) minmax(270px, .85fr);
   gap: 24px;
@@ -406,7 +415,7 @@ button { font: inherit; }
   .project-preview-footer { flex-wrap: wrap; padding-block: 9px; }
 }
 
-/* Static project screenshots */
+/* IMAGENS ESTÁTICAS: proporção, corte e interação das capturas. */
 .project-preview-image-link {
   display: block;
   overflow: hidden;
@@ -439,7 +448,7 @@ button { font: inherit; }
   .project-preview-image-link { aspect-ratio: 1.45 / 1; }
 }
 
-/* Compact project cards with expandable technical details */
+/* CARDS EXPANSÍVEIS: dimensões compactas e estado aberto. */
 .project-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -532,7 +541,7 @@ button { font: inherit; }
   .project-preview-image-link { aspect-ratio: 1.55 / 1; }
 }
 
-/* Project cards: single-column list; expansion changes height only */
+/* AJUSTE DE LAYOUT: lista vertical; expandir aumenta somente a altura. */
 .project-list {
   grid-template-columns: minmax(0, 1fr);
 }
@@ -573,7 +582,7 @@ button { font: inherit; }
   .project-card.is-expanded { padding: 18px 14px; }
 }
 
-/* Keep the project screenshot on the right side of each card */
+/* AJUSTE RESPONSIVO: prévia à direita no desktop e abaixo no celular. */
 .project-card,
 .project-card.project-featured,
 .project-card.is-expanded {
